@@ -1,4 +1,5 @@
 
+import { Suspense } from "react";
 import PostsDashboard from "@/components/PostDashboard";
 
 interface UserPostsPageProps {
@@ -7,7 +8,7 @@ interface UserPostsPageProps {
   }>;
 }
 
-export default async function UserPostsPage({
+async function UserPosts({
   params,
 }: UserPostsPageProps) {
   const { id } = await params;
@@ -23,4 +24,20 @@ export default async function UserPostsPage({
   }
 
   return <PostsDashboard userId={userId} />;
+}
+
+export default function UserPostsPage({
+  params,
+}: UserPostsPageProps) {
+  return (
+    <Suspense
+      fallback={
+        <main className="container">
+          <p>Loading posts...</p>
+        </main>
+      }
+    >
+      <UserPosts params={params} />
+    </Suspense>
+  );
 }
